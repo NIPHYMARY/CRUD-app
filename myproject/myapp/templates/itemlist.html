@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Item List</title>
+</head>
+ <body>
+    <h1>All Items</h1>
+    <a href="{% url 'itemcreate' %}">➕ Add New Item</a>
+    <ul>
+        {% for item in items %}
+            <li>
+                <strong>{{ item.title }}</strong><br>
+                {{ item.description }}<br>
+                <a href="{% url 'itemupdate' item.pk %}">✏️ Edit</a> |
+                <a href="{% url 'itemdelete' item.pk %}">🗑️ Delete</a>
+            </li>
+        {% empty %}
+            <li>No items found.</li>
+        {% endfor %}
+    </ul>
+</body> 
+</html>
